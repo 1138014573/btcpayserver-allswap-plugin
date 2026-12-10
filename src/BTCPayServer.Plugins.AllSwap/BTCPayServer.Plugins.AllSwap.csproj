@@ -3,6 +3,8 @@
   <!-- Plugin specific properties -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
     <Product>AllSwap</Product>
     <Description>Accept 46+ blockchains and altcoins via AllSwap non-custodial instant swap API v2, settling directly into your BTCPay Server Bitcoin wallet with built-in address and memo/tag validation.</Description>
     <Authors>AllSwap</Authors>
