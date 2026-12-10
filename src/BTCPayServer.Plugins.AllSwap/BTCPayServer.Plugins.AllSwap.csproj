@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!-- Plugin specific properties -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Product>AllSwap</Product>
+    <Description>Accept 46+ blockchains and altcoins via AllSwap non-custodial instant swap API v2, settling directly into your BTCPay Server Bitcoin wallet with built-in address and memo/tag validation.</Description>
+    <Authors>AllSwap</Authors>
+    <Version>1.0.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/1138014573/btcpayserver-allswap-plugin</RepositoryUrl>
+    <PackageProjectUrl>https://allswap.io/</PackageProjectUrl>
+  </PropertyGroup>
+
+  <!-- Plugin development properties -->
+  <PropertyGroup>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <PreserveCompilationContext>false</PreserveCompilationContext>
+    <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
+  </PropertyGroup>
+
+  <!-- This will make sure that referencing BTCPayServer doesn't put any artifact in the published directory -->
+  <ItemDefinitionGroup>
+    <ProjectReference>
+      <Properties>StaticWebAssetsEnabled=false</Properties>
+      <Private>false</Private>
+      <ExcludeAssets>runtime;native;build;buildTransitive;contentFiles</ExcludeAssets>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\submodules\btcpayserver\BTCPayServer\BTCPayServer.csproj" />
+    <EmbeddedResource Include="Resources\**" />
+  </ItemGroup>
+
+</Project>
